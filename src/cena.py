@@ -408,7 +408,7 @@ def cena(sid, t, dur):
         torce = ease(min(1,u*1.6)); voo = clamp((u-.3)/.7)
         pessoa('voce',(0,0,0),0, stand=True, hr=torce*.5, hy=-torce*.4, brow=.25, wide=1.15,
                hands=[(-.3,-.15,.9+torce*.4),(.3,-.15,.9-torce*.2)])
-        px = .3 + voo*2.2; pz = 1.1 + math.sin(voo*math.pi)*1.1 - voo*voo*.9
+        px = .3 + voo*1.5; pz = 1.1 + math.sin(voo*math.pi)*1.1 - voo*voo*.9
         B = T((px,1.2,pz)) @ Rz(voo*4) @ Rx(voo*2)
         box(B,(0,0,0),(.36,.035,.72),'1c1c26')
         box(B,(0,-.02,0),(.325,.006,.66),'bfe3ff',emit=.55)
@@ -443,12 +443,12 @@ def cena(sid, t, dur):
         mundo('1a1230',1.0); luz('SUN',(0,-2,3),(0,0,1),1.7,'ffe8b0'); luz('AREA',(0,-2,1.5),(0,0,1.3),35,'ffd9a8',1.2)
         box(I(),(0,0,-.06),(8,8,.1),'241a3d')
         box(I(),(0,.9,.7),(5.5,.08,1.4),'2e2850')
-        for i,x in enumerate((-1.3,0,1.3)):
+        for i,x in enumerate((-.48,0,.48)):
             ap = ease((u*1.25-i*.22)*3)
             if ap > .05:
-                obj(malha(('cone',1.0),mat('f0c040')), T((x,0,1.35)) @ Rx(rad(90)) @ S(.46,.46,.07))
+                obj(malha(('cone',1.0),mat('f0c040')), T((x,0,1.35)) @ Rx(rad(90)) @ S(.40,.40,.07))
                 texto(str(i+1),(x,-.07,1.35),.52*ap+.04,'1a1230')
-        camera((0,-3.4+.4*ease(u),1.55),(0,0,1.3),45)
+        camera((0,-3.3+.4*ease(u),1.55),(0,0,1.3),35)
     elif sid=='s07':
         mundo('2c2440',.8); luz('AREA',(1,-1.5,2.2),(0,0,1),55,'b8d0ff',1.2)
         B = T((0,0,1.15)) @ Rx(rad(-6))
@@ -469,7 +469,7 @@ def cena(sid, t, dur):
         rua()
         pessoa('ela',(.45,1.35,0),rad(180), stand=True, lift=abs(math.sin(t*7))*.04, hands=[(-.3,-.1,.95),(.3,-.1,.95)])
         pessoa('voce',(-.4,.1-.5*u,0),rad(180), stand=True, lift=abs(math.sin(t*7+1))*.05, brow=.2, wide=1.1, look=(.2,0))
-        camera((1.15,-2.3+.4*u,1.75),(-.35,.8,1.1),48)
+        camera((0,-3.2+.4*u,1.9),(0,.9,1.1),46)
     elif sid=='s09':
         if u < .5:
             w = u*2
@@ -504,7 +504,7 @@ def cena(sid, t, dur):
             pessoa('voce',(-.1,.18,0),rad(180), stand=True, wide=1.3, pup=.65, brow=.35, hands=[(-.5,-.15,2.0),(.55,-.15,2.05)])
             for sx in (-1,1):
                 seg(I(),(-.1+sx*.5,.05,2.0),(-.1+sx*.85,.05,2.35),.04,.012,'2f9e4f')
-        camera((.85,-3.1+.4*ease(u),1.95),(-.15,.8,1.25),46)
+        camera((0,-3.4+.4*ease(u),2.0),(0,.8,1.25),46)
     elif sid=='s11':
         mundo('2c2440',.8); luz('AREA',(1,-1.5,2.2),(0,0,1),55,'ffb8d8',1.2)
         B = T((0,0,1.15)) @ Rx(rad(-6))
@@ -554,14 +554,14 @@ def cena(sid, t, dur):
         x = -1.6 + pulo*3.2; z = math.sin(pulo*math.pi)*1.4
         pessoa('voce',(x,.55,z),rad(90), stand=True, lift=0, lean=rad(15), brow=.25, wide=1.2,
                hands=[(-.35,-.2,1.1),(-.1,-.35,1.3)])
-        camera((0,-3.9+.4*ease(u),2.0),(0,.8,1.45),40)
+        camera((0,-3.2+.4*ease(u),1.9),(0,.7,1.3),42)
     elif sid=='s14':
         mundo('141c3d',1.0); luz('AREA',(-1.2,1.6,2.2),(0,0,.8),26,'9ab8ff',1.0); luz('POINT',(1.8,-.8,1.9),(0,-.3,1),14,'ffd9a0')
         quarto()
         cama((-.4,.5,0),0, abre=0)
         box(I(),(.85,-.55,.02),(.95,1.3,.03),'8a2f3f')
         pessoa('voce',(1.05,-.3,0),rad(-90), stand=True, wide=1.25, pup=.7, brow=.15, look=(.3,.1), hands=[(-.25,-.2,1.05),(.25,-.2,1.05)])
-        camera((1.35,-2.4,1.6),(.15,-.3,.95),44)
+        camera((2.6,-1.8,1.7),(.3,-.3,.95),44)
     elif sid=='s15':
         mundo('141c3d',1.0); luz('SPOT',(1.6,-.3,2.3),(0,-.3,.8),130,'9ab8ff',ang=36); luz('AREA',(1.5,-1,2),(0,0,.8),18,'ffd9a0',1.0)
         box(I(),(0,0,-.06),(8,8,.1),'1a1428')
@@ -572,7 +572,7 @@ def cena(sid, t, dur):
         box(I(),(0,0,-.06),(8,8,.1),'1a1428')
         cama((0,.5,0),0, abre=0)
         pessoa('voce',(.95,-.28,0),rad(-90), stand=True, wide=1.2, pup=.7, brow=.15, hands=[(-.25,-.2,1.0),(.25,-.2,1.0)])
-        camera((1.55,-1.35,1.5),(.15,-.3,.9),50)
+        camera((2.3,-1.1,1.5),(.2,-.3,.9),50)
     elif sid=='s17':
         mundo('0c0a20',1.0); luz('SPOT',(.8,1.2,2.4),(0,-.3,.8),120,'fff2c8',ang=36)
         box(I(),(0,0,-.06),(8,8,.1),'1a1428')
@@ -590,7 +590,7 @@ def cena(sid, t, dur):
         box(I(),(0,0,-.06),(8,8,.1),'1a1428')
         cama((-.35,.5,0),0, abre=1)
         pessoa('voce',(.85,-.3,0),rad(-90), stand=True, wide=1.35, pup=.55, brow=.3, hp=-.12, hands=[(-.28,-.2,1.1),(.28,-.2,1.1)])
-        camera((1.75,.35,1.5),(-.15,-.3,.95),48)
+        camera((2.6,-.9,1.6),(-.1,-.3,.95),48)
     elif sid=='s20':
         mundo('141c3d',1.0); luz('SPOT',(1.6,-.4,2.3),(0,-.3,.9),110,'ffd9a8',ang=38)
         box(I(),(0,0,-.06),(8,8,.1),'1a1428')
@@ -602,7 +602,7 @@ def cena(sid, t, dur):
             b = ease((u-.45)*3)
             box(I(),(.28,-.3,1.72),(.03,.66,.2),'ffffff',emit=.4)
             texto_x('foi sem querer',(.25,-.3,1.72),.085*b+.01,'22202a')
-        camera((1.55,-1.25,1.45),(-.05,-.3,1.0),50)
+        camera((2.4,-1.3,1.5),(-.05,-.3,1.0),50)
     else:
         mundo('2c2440',.9); luz('AREA',(1,-1.2,2.4),(0,0,.8),40,'ffd9a8',1.2)
         box(I(),(0,0,-.06),(10,10,.1),'4a3628')
