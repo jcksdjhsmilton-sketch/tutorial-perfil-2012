@@ -371,7 +371,6 @@ def rua():
         cyl(M,(lx,ly,1.7),.035,3.4,'2f3542')
         ball(M,(lx,ly,3.45),.10,'fff0c0',10,emit=5)
     luz('POINT',(-2.7,.6,3.3),(0,0,1),22,'ffd9a0')
-    mercado_fachada((0,5.2,0))
 
 def quarto():
     M = I()
@@ -400,18 +399,18 @@ def celular_ui(pos, usuario='@julia78', nome='Julia78', seguindo=False, visualiz
     box(B,(0,0,0),(.44,.045,.98),'15151f')
     box(B,(0,-.024,0),(.40,.006,.90),'edf3ff',emit=.35)
     box(B,(0,-.028,.415),(.40,.004,.07),'ffffff',emit=.3)
-    texto_rot(usuario, P(-.07,-.036,.415), .052, '22202a', ang)
+    texto_rot('PERFIL', P(0,-.036,.415), .038, '22202a', ang)
     ball(B,(-.185,-.03,.415),(.02,.006,.02),'e03a2f',10,emit=.8)
     ball(B,(.185,-.03,.415),(.016,.006,.016),'3a7bd5',10,emit=.6)
-    obj(malha(('cone',1.0),mat('c23b55')), B @ T((-.11,-.03,.26)) @ Rx(rad(90)) @ S(.105,.105,.015))
-    texto_rot(nome[0], P(-.11,-.045,.26), .11, 'ffffff', ang)
-    texto_rot(nome, P(.075,-.032,.295), .070, '1a1210', ang)
-    texto_rot(usuario, P(.075,-.032,.22), .046, '5a6a8a', ang)
-    for num, lab, x in (('128','posts',-.13),('2,4 mil','seguidores',0),('312','seguindo',.13)):
-        texto_rot(num, P(x,-.032,.095), .056, '1a1210', ang)
-        texto_rot(lab, P(x,-.032,.04), .029, '5a6a8a', ang)
-    box(B,(0,-.028,-.045),(.34,.006,.085),'8a8a94' if seguindo else '3a7bd5',emit=.25)
-    texto_rot('SEGUINDO' if seguindo else 'SEGUIR', P(0,-.036,-.045), .055, 'ffffff', ang)
+    obj(malha(('cone',1.0),mat('c23b55')), B @ T((-.11,-.03,.265)) @ Rx(rad(90)) @ S(.086,.086,.015))
+    texto_rot(nome[0], P(-.11,-.045,.265), .077, 'ffffff', ang)
+    texto_rot(nome, P(.07,-.032,.29), .045, '1a1210', ang)
+    texto_rot(usuario, P(.07,-.032,.235), .031, '5a6a8a', ang)
+    for num, lab, x, size in (('128','posts',-.09,.031),('2,4 mil','seguidores',.09,.025)):
+        texto_rot(num, P(x,-.032,.145), size, '1a1210', ang)
+        texto_rot(lab, P(x,-.032,.105), .017, '5a6a8a', ang)
+    box(B,(0,-.028,-.005),(.34,.006,.075),'8a8a94' if seguindo else '3a7bd5',emit=.25)
+    texto_rot('SEGUINDO' if seguindo else 'SEGUIR', P(0,-.036,-.005), .040, 'ffffff', ang)
     box(B,(0,-.028,-.105),(.40,.004,.012),'c9d4e8')
     if grade:
         cores = ['e8a41e','3aa655','3a7bd5','c23b55','f0a030','7b46c4','2f9e4f','e03a2f','ffd9a8']
@@ -581,9 +580,15 @@ def cena(sid, t, dur):
         if vira < .88:
             pessoa('voce',(-.15,.15,0),rad(180),stand=True,lift=abs(math.sin(t*7))*.05*(1-vira),wide=1.1,brow=.2)
         else:
-            palmeira((-.15,-.05,0),0,math.sin(t*3)*.5)
-            pessoa('voce',(-.15,.18,0),rad(180),stand=True,wide=1.3,pup=.65,brow=.35,hands=[(-.5,-.15,2.0),(.55,-.15,2.05)])
-        camera((0,-3.9+.4*ease(u),2.1),(0,.9,1.3),46)
+            palmeira((-1.15,.35,0),0,math.sin(t*3)*.5)
+            # Olhos e braços roxos: o protagonista virou o coqueiro, sem outro
+            # corpo escondido atrás do tronco.
+            for ex in (-1.27,-1.03):
+                ball(I(),(ex,.20,1.02),(.085,.05,.105),'f6f6ff',18)
+                ball(I(),(ex,.145,1.01),(.036,.025,.052),'120e16',12)
+            seg(I(),(-1.15,.30,1.18),(-1.72,.18,1.48),.09,.06,'7b46c4')
+            seg(I(),(-1.15,.30,1.18),(-.58,.18,1.46),.09,.06,'7b46c4')
+        camera((0,-4.4+.3*ease(u),2.2),(0,.7,1.45),58)
     elif sid=='s10':
         mundo('2c2440',.8); luz('AREA',(1,-1.5,2.2),(0,0,1),55,'ffb8d8',1.2)
         curt = int(max(0.0,min(1.0,(u-.08)*1.5))*9)
@@ -602,15 +607,16 @@ def cena(sid, t, dur):
     elif sid=='s12':
         mundo('2c2440',.8); luz('AREA',(1,-1.5,2.2),(0,0,1),55,'b8d0ff',1.2)
         celular_ui((0,0,1.18), grade=False, curtidas=4)
-        box(I(),(0,-.034,1.38),(.34,.006,.30),'ffd9a8',emit=.25)
-        ball(I(),(0,-.04,1.44),(.075,.008,.075),'e6b491',14)
-        box(I(),(0,-.04,1.28),(.20,.006,.12),'c23b55')
+        B = T((0,0,1.18))
+        box(B,(0,-.034,-.235),(.27,.006,.20),'ffd9a8',emit=.25)
+        ball(B,(0,-.043,-.205),(.060,.009,.060),'e6b491',14)
+        box(B,(0,-.043,-.29),(.17,.006,.085),'c23b55')
         balao = ease((u-.2)*3)
         if balao > .05:
-            box(I(),(0,-.045,.92),(.32*balao,.006,.13),'ffffff',emit=.6)
-            texto('"sumida"',(0,-.055,.92),.082*balao+.01,'22202a')
-            ball(I(),(-.20,-.05,.92),(.022,.008,.022),'e03a2f',8,emit=.8)
-        dedo(I(), Vector((.12,-.10,.98+.02*math.sin(t*8))))
+            box(B,(0,-.045,-.40),(.32*balao,.006,.055),'ffffff',emit=.6)
+            texto_rot('"sumida"',(0,-.055,.78),.030*balao+.006,'22202a')
+            ball(B,(-.175,-.05,-.40),(.012,.008,.012),'e03a2f',8,emit=.8)
+        dedo(I(), Vector((.15,-.10,.77+.02*math.sin(t*8))))
         camera((0,-1.85+.35*ease(u),1.38),(0,0,1.15),50)
     elif sid=='s13':
         mundo('101830',.9); luz('SUN',(-2,-3,4),(0,0,0),.7,'8aa0ff'); luz('POINT',(-1.4,1.2,3.2),(0,0,1),26,'ffd9a0')

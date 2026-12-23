@@ -38,14 +38,15 @@ jobs:
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           mkdir -p build
-          gh release download v8 -R ${{ github.repository }} -D build -p 'video_com_legenda.mp4' -p 'video_sem_legenda.mp4' -p 'efeitos.wav' -p 'timeline.json' -p 'words.json'
+          gh release download v9 -R ${{ github.repository }} -D build -p 'video_com_legenda.mp4' -p 'video_sem_legenda.mp4' -p 'efeitos.wav' -p 'timeline.json' -p 'words.json'
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q numpy pillow
+          curl -fsSL https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf -o build/fonte.ttf || true
           python src/comum.py
           python src/partial_join.py
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          gh release create v9 video_sem_legenda.mp4 video_com_legenda.mp4 build/efeitos.wav build/timeline.json build/words.json \
-            --title 'VQQ Perfil 2012 — versão 2' \
-            --notes 'Revisão parcial: interface de perfil identificada e cenas da rua, mercado e lotérica refeitas. Restante das cenas e áudio preservados.'
+          gh release create v10 video_sem_legenda.mp4 video_com_legenda.mp4 build/efeitos.wav build/timeline.json build/words.json \
+            --title 'VQQ Perfil 2012 — versão 3' \
+            --notes 'Revisão visual final: interface do perfil organizada, rua residencial, interior do mercado, fila da lotérica e coqueiro enquadrados. Áudio e demais cenas preservados.'
