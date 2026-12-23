@@ -7,23 +7,26 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        scene: [s01, s02, s07, s08, s09, s10, s11, s12]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with: {path: blender, key: blender-4.2.3}
       - run: bash src/blender.sh
       - run: |
-          mkdir -p build
+          mkdir -p build/frames
           curl -fsSL https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf -o build/fonte.ttf || true
           python src/comum.py
-          ./blender/blender -b --factory-startup --python-exit-code 1 -P src/cena.py -- --only ${{ matrix.scene }} --part 0 --parts 1 > log.txt 2>&1 || (tail -50 log.txt; exit 1)
+          ./blender/blender -b --factory-startup --python-exit-code 1 -P src/cena.py -- --shard ${{ matrix.shard }} --total 20 --replace-only > log.txt 2>&1 || (tail -50 log.txt; exit 1)
+          count=$(find build/frames -type f -name '*.jpg' | wc -l)
+          echo "shard ${{ matrix.shard }} gerou $count frames alterados"
+          test "$count" -gt 0
       - uses: actions/upload-artifact@v4
-        with: {name: "frames-${{ matrix.scene }}", path: "build/frames/*.jpg", retention-days: 3, compression-level: 0}
+        with: {name: "frames-${{ matrix.shard }}", path: "build/frames/*.jpg", retention-days: 3, compression-level: 0, if-no-files-found: error}
   publish:
     needs: render
     runs-on: ubuntu-latest

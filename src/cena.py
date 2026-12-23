@@ -583,15 +583,16 @@ def cena(sid, t, dur):
         else:
             palmeira((-.15,-.05,0),0,math.sin(t*3)*.5)
             pessoa('voce',(-.15,.18,0),rad(180),stand=True,wide=1.3,pup=.65,brow=.35,hands=[(-.5,-.15,2.0),(.55,-.15,2.05)])
+        camera((0,-3.9+.4*ease(u),2.1),(0,.9,1.3),46)
     elif sid=='s10':
         mundo('2c2440',.8); luz('AREA',(1,-1.5,2.2),(0,0,1),55,'ffb8d8',1.2)
-        curt = int(clamp((u-.08)*1.5,0,1)*9)
+        curt = int(max(0.0,min(1.0,(u-.08)*1.5))*9)
         celular_ui((0,0,1.18),curtidas=curt)
         dedo(I(),Vector((.10,-.10,1.05+.05*math.sin(t*9))))
         camera((0,-1.85+.35*ease(u),1.38),(0,0,1.15),50)
     elif sid=='s11':
         mundo('2c2440',.8); luz('AREA',(1,-1.5,2.2),(0,0,1),55,'ffb8d8',1.2)
-        curt = int(clamp((u-.08)*1.5,0,1)*9)
+        curt = int(max(0.0,min(1.0,(u-.08)*1.5))*9)
         celular_ui((0,0,1.18), curtidas=curt)
         for k,(hx,hz) in enumerate(((-.42,1.45),(.42,1.3),(-.38,.85))):
             puls = .5+.5*math.sin(t*6+k*2)
