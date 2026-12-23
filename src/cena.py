@@ -551,53 +551,44 @@ def cena(sid, t, dur):
         dedo(I(), Vector((.05,-.10,1.13+.03*math.sin(t*9))))
         camera((0,-1.8+.3*ease(u),1.38),(0,0,1.15),50)
     elif sid=='s08':
-        mundo('7aa0c8',.7); luz('SUN',(-2,-3,4),(0,0,0),1.5,'fff0dd')
-        rua()
-        ex = .7 - 1.3*u
-        pessoa('ela',(ex,1.0,0),rad(-90), stand=True, lift=abs(math.sin(t*7))*.04, hy=-.4, look=(.3,0), hands=[(-.3,-.1,.95),(.3,-.1,.95)])
-        pessoa('voce',(ex+1.15,.55,0),rad(-90), stand=True, lift=abs(math.sin(t*7+1))*.05, brow=.2, wide=1.15, look=(.2,0), hy=-.3)
-        camera((0,-3.6+.3*u,2.0),(0,1.3,1.15),46)
-    elif sid=='s09':
-        if u < .5:
-            w = u*2
-            mundo('f4ead8',.6); luz('AREA',(0,-1,2.8),(0,.8,1.2),55,'fff2d8',1.6)
-            mercado_interior()
-            pessoa('ela',(0,.1,0),0, stand=True, lift=abs(math.sin(t*6))*.03, hp=.22, look=(.4,-.3), hands=[(-.25,-.5,1.0),(.25,-.5,1.0)])
-            B = T((0,-.62,0))
-            box(B,(0,0,.55),(.58,.55,.55),'b8c4d4')
-            box(B,(0,-.29,.72),(.5,.03,.35),'8a9ab0')
-            seg(B,(-.25,-.28,.82),(-.25,-.55,1.02),.025,.025,'5a6a7a'); seg(B,(.25,-.28,.82),(.25,-.55,1.02),.025,.025,'5a6a7a')
-            for wx in (-.22,.22):
-                ball(B,(wx,-.18,.12),(.09,.05,.09),'2b3350')
-            pessoa('voce',(-.55,-.75,0),0, stand=True, lift=abs(math.sin(t*6+1))*.04, wide=1.2, brow=.2, look=(.4,0), hy=.5)
-            camera((0,-3.3+.4*w,2.0),(0,.5,1.2),46)
+        fase = 0 if u < .34 else (1 if u < .68 else 2)
+        local_u = u/.34 if fase == 0 else ((u-.34)/.34 if fase == 1 else (u-.68)/.32)
+        if fase == 0:
+            mundo('7aa0c8',.7); luz('SUN',(-2,-3,4),(0,0,0),1.5,'fff0dd'); rua()
+            pessoa('ela',(.55,1.0,0),rad(-90),stand=True,lift=abs(math.sin(t*7))*.04,hy=-.25,look=(.2,0))
+            pessoa('voce',(1.55,.5,0),rad(-90),stand=True,lift=abs(math.sin(t*7+1))*.04,brow=.2,wide=1.12)
+            camera((0,-3.5,2.0),(0,1.4,1.15),46)
+        elif fase == 1:
+            mundo('f4ead8',.65); luz('AREA',(0,-1,3),(0,.7,1.2),55,'fff2d8',1.6); mercado_interior()
+            pessoa('ela',(.25,-.2,0),rad(-8),stand=True,look=(.2,0),hands=[(-.3,-.4,1.0),(.3,-.4,1.0)])
+            pessoa('voce',(-.65,-1.0,0),rad(5),stand=True,wide=1.12,brow=.2)
+            camera((0,-3.7,2.0),(0,.6,1.2),46)
         else:
-            w = (u-.5)*2
             mundo('3a6a8a',.7); luz('AREA',(0,-1.5,2.6),(0,.5,1.2),50,'d8ecff',1.3)
             box(I(),(0,0,-.06),(12,12,.1),'8a8a94')
             box(I(),(0,2.2,1.5),(4.2,.25,2.6),'f0c040')
             box(I(),(0,2.05,2.35),(3.6,.08,.6),'e03a2f',emit=.3)
             texto('LOTÉRICA',(0,1.98,2.35),.38,'ffffff')
-            for lx in (-1.2,0,1.2):
-                box(I(),(lx,2.02,1.15),(.95,.06,1.3),'bfe3ff',emit=.7)
-            box(I(),(0,1.15,.5),(4.0,.5,1.0),'5a7a9a')
-            box(I(),(0,1.15,1.02),(4.0,.55,.06),'d8dce8')
+            for lx in (-1.2,0,1.2): box(I(),(lx,2.02,1.15),(.95,.06,1.3),'bfe3ff',emit=.7)
+            box(I(),(0,1.15,.5),(4.0,.5,1.0),'5a7a9a'); box(I(),(0,1.15,1.02),(4.0,.55,.06),'d8dce8')
             for i,x in enumerate((-.85,0,.85)):
-                pessoa('ela' if i==1 else 'voce',(x,.3-.15*w,0),0, stand=True, lift=abs(math.sin(t*5+i*2))*.03, wide=1.15 if i==1 else 1.05)
-            camera((0,-3.1+.4*w,1.9),(0,.9,1.2),46)
-    elif sid=='s10':
-        mundo('7aa0c8',.7); luz('SUN',(-2,-3,4),(0,0,0),1.5,'fff0dd')
-        rua()
+                pessoa('ela' if i==1 else 'voce',(x,.3-.15*local_u,0),0,stand=True,lift=abs(math.sin(t*5+i*2))*.03,wide=1.15 if i==1 else 1.05)
+            camera((0,-3.1,1.9),(0,.9,1.2),46)
+    elif sid=='s09':
+        mundo('7aa0c8',.7); luz('SUN',(-2,-3,4),(0,0,0),1.5,'fff0dd'); rua()
         vira = ease((u-.35)*3)
-        pessoa('ela',(.85,1.1,0),rad(-70), stand=True, hy=-1.0*vira, look=(-.5*vira,0), wide=1.0+.3*vira, brow=.25*vira)
-        if vira < .9:
-            pessoa('voce',(-.15,.15,0),rad(180), stand=True, lift=abs(math.sin(t*7))*.05*(1-vira), wide=1.1, brow=.2)
+        pessoa('ela',(.85,1.1,0),rad(-70),stand=True,hy=-1.0*vira,look=(-.5*vira,0),wide=1.0+.3*vira,brow=.25*vira)
+        if vira < .88:
+            pessoa('voce',(-.15,.15,0),rad(180),stand=True,lift=abs(math.sin(t*7))*.05*(1-vira),wide=1.1,brow=.2)
         else:
-            palmeira((-.15,-.05,0),0, math.sin(t*3)*.5)
-            pessoa('voce',(-.15,.18,0),rad(180), stand=True, wide=1.3, pup=.65, brow=.35, hands=[(-.5,-.15,2.0),(.55,-.15,2.05)])
-            for sx in (-1,1):
-                seg(I(),(-.15+sx*.5,.05,2.0),(-.15+sx*.85,.05,2.35),.04,.012,'2f9e4f')
-        camera((0,-3.9+.4*ease(u),2.1),(0,.9,1.3),46)
+            palmeira((-.15,-.05,0),0,math.sin(t*3)*.5)
+            pessoa('voce',(-.15,.18,0),rad(180),stand=True,wide=1.3,pup=.65,brow=.35,hands=[(-.5,-.15,2.0),(.55,-.15,2.05)])
+    elif sid=='s10':
+        mundo('2c2440',.8); luz('AREA',(1,-1.5,2.2),(0,0,1),55,'ffb8d8',1.2)
+        curt = int(clamp((u-.08)*1.5,0,1)*9)
+        celular_ui((0,0,1.18),curtidas=curt)
+        dedo(I(),Vector((.10,-.10,1.05+.05*math.sin(t*9))))
+        camera((0,-1.85+.35*ease(u),1.38),(0,0,1.15),50)
     elif sid=='s11':
         mundo('2c2440',.8); luz('AREA',(1,-1.5,2.2),(0,0,1),55,'ffb8d8',1.2)
         curt = int(clamp((u-.08)*1.5,0,1)*9)
@@ -705,11 +696,14 @@ if PREVIEW:
         render(c, c['dur']*(.9 if c['id'] in ('s01','s17') else .5), os.path.abspath('build/preview/%02d.jpg'%i))
 elif '--only' in argv:
     alvo = arg('--only','s01')
+    parte = int(arg('--part','0'))
+    partes = int(arg('--parts','1'))
     for c in TL['cenas']:
         if c['id'] != alvo: continue
         os.makedirs('build/parciais/'+alvo, exist_ok=True)
         for n in range(c['q0'], c['q1']):
-            render(c, (n-c['q0'])/TL['fps'], os.path.abspath('build/parciais/%s/f%05d.jpg'%(alvo, n-c['q0'])))
+            if (n-c['q0']) % partes != parte: continue
+            render(c, (n-c['q0'])/TL['fps'], os.path.abspath('build/frames/f%05d.jpg'%n))
 else:
     for n in range(SHARD, TL['quadros'], TOTAL):
         c = next(c for c in TL['cenas'] if c['q0'] <= n < c['q1'])
