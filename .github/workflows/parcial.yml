@@ -1,0 +1,32 @@
+name: parcial
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'audio/**', '.github/workflows/parcial.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: parcial
+  cancel-in-progress: true
+jobs:
+  parcial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: blender, key: blender-4.2.3}
+      - run: bash src/blender.sh && pip install -q numpy pillow
+      - run: |
+          mkdir -p build
+          curl -fsSL https://github.com/google/fonts/raw/main/ofl/archivoblack/ArchivoBlack-Regular.ttf -o build/fonte.ttf || rm -f build/fonte.ttf
+          python src/comum.py
+          for id in s01 s02 s07 s08 s09 s10 s11 s12; do
+            ./blender/blender -b --factory-startup --python-exit-code 1 -P src/cena.py -- --only $id > log_$id.txt 2>&1 || (tail -30 log_$id.txt; exit 1)
+            echo "ok $id: $(ls build/parciais/$id | wc -l) frames"
+          done
+          rm -rf build/parciais_zip && mkdir build/parciais_zip
+          for id in s01 s02 s07 s08 s09 s10 s11 s12; do tar -cf build/parciais_zip/$id.tar -C build/parciais/$id .; done
+      - uses: actions/upload-artifact@v4
+        with: {name: parciais, path: "build/parciais_zip/*.tar", retention-days: 3, compression-level: 0}
