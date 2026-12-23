@@ -1,0 +1,308 @@
+{
+ "fps": 30,
+ "quadros": 1475,
+ "cenas": [
+  {
+   "id": "s01",
+   "fala": "Se você visualizou sem querer o perfil de alguém que você conhecia em dois mil e doze,",
+   "ini": 0.0,
+   "dur": 4.233333333333333,
+   "q0": 0,
+   "q1": 127,
+   "sons": [
+    [
+     "ding",
+     0.68
+    ],
+    [
+     "clique",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "fala": "a maioria das pessoas joga o celular longe.",
+   "ini": 4.233333333333333,
+   "dur": 2.3666666666666667,
+   "q0": 127,
+   "q1": 198,
+   "sons": [
+    [
+     "whoosh2",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "s03",
+   "fala": "Isso é um erro.",
+   "ini": 6.6,
+   "dur": 1.0,
+   "q0": 198,
+   "q1": 228,
+   "sons": [
+    [
+     "boom",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "s04",
+   "fala": "Repara: ela já viu.",
+   "ini": 7.6,
+   "dur": 1.8666666666666667,
+   "q0": 228,
+   "q1": 284,
+   "sons": [
+    [
+     "ding",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "s05",
+   "fala": "Tá com o pão de queijo parado no ar, tentando lembrar quem é você.",
+   "ini": 9.466666666666667,
+   "dur": 3.433333333333333,
+   "q0": 284,
+   "q1": 387,
+   "sons": [
+    [
+     "coracao",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "s06",
+   "fala": "São três passos.",
+   "ini": 12.9,
+   "dur": 1.2666666666666666,
+   "q0": 387,
+   "q1": 425,
+   "sons": [
+    [
+     "boom",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "s07",
+   "fala": "Primeiro, segue ela. No aplicativo.",
+   "ini": 14.166666666666666,
+   "dur": 2.6,
+   "q0": 425,
+   "q1": 503,
+   "sons": [
+    [
+     "clique",
+     0.55
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "fala": "Depois na rua. No mercado. Na fila da lotérica.",
+   "ini": 16.766666666666666,
+   "dur": 3.433333333333333,
+   "q0": 503,
+   "q1": 606,
+   "sons": [
+    [
+     "passos",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "fala": "Se ela olhar pra trás, você é um coqueiro.",
+   "ini": 20.2,
+   "dur": 2.3,
+   "q0": 606,
+   "q1": 675,
+   "sons": [
+    [
+     "ding",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "fala": "Segundo, curte todas as fotos. Todas.",
+   "ini": 22.5,
+   "dur": 3.1666666666666665,
+   "q0": 675,
+   "q1": 770,
+   "sons": [
+    [
+     "clique",
+     0.3
+    ],
+    [
+     "clique",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "fala": "A da faculdade, a do crachá, a do pé na praia.",
+   "ini": 25.666666666666668,
+   "dur": 2.7,
+   "q0": 770,
+   "q1": 851,
+   "sons": [
+    [
+     "ding",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "fala": "Comenta \"sumida\" na que ela postou hoje.",
+   "ini": 28.366666666666667,
+   "dur": 2.566666666666667,
+   "q0": 851,
+   "q1": 928,
+   "sons": [
+    [
+     "clique",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "s13",
+   "fala": "Terceiro, pula o muro. Três da manhã.",
+   "ini": 30.933333333333334,
+   "dur": 2.533333333333333,
+   "q0": 928,
+   "q1": 1004,
+   "sons": [
+    [
+     "boom",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "s14",
+   "fala": "Fica em pé do lado da cama, vendo ela dormir.",
+   "ini": 33.46666666666667,
+   "dur": 2.466666666666667,
+   "q0": 1004,
+   "q1": 1078,
+   "sons": [
+    [
+     "passos",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "s15",
+   "fala": "Ela dorme de lado.",
+   "ini": 35.93333333333333,
+   "dur": 1.0333333333333334,
+   "q0": 1078,
+   "q1": 1109,
+   "sons": [
+    [
+     "suspense",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "s16",
+   "fala": "Agora sim você tá vendo o perfil.",
+   "ini": 36.96666666666667,
+   "dur": 2.066666666666667,
+   "q0": 1109,
+   "q1": 1171,
+   "sons": [
+    [
+     "ding",
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "s17",
+   "fala": "Aí ela abre o olho.",
+   "ini": 39.03333333333333,
+   "dur": 1.2,
+   "q0": 1171,
+   "q1": 1207,
+   "sons": [
+    [
+     "suspense",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "s18",
+   "fala": "Você não pisca.",
+   "ini": 40.233333333333334,
+   "dur": 1.1333333333333333,
+   "q0": 1207,
+   "q1": 1241,
+   "sons": [
+    [
+     "ding",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "s19",
+   "fala": "Chega bem pertinho e sussurra: \"foi sem querer\".",
+   "ini": 41.36666666666667,
+   "dur": 3.0,
+   "q0": 1241,
+   "q1": 1331,
+   "sons": [
+    [
+     "whoosh2",
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "s20",
+   "fala": "Depois deita no tapete e espera ela te seguir de volta.",
+   "ini": 44.36666666666667,
+   "dur": 3.2666666666666666,
+   "q0": 1331,
+   "q1": 1429,
+   "sons": [
+    [
+     "passos",
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "s21",
+   "fala": "Educadamente.",
+   "ini": 47.63333333333333,
+   "dur": 1.5333333333333334,
+   "q0": 1429,
+   "q1": 1475,
+   "sons": [
+    [
+     "ding",
+     0.3
+    ]
+   ]
+  }
+ ]
+}
