@@ -636,7 +636,7 @@ def cena(sid, t, dur):
         cama((-.4,.5,0),0, abre=0)
         box(I(),(.85,-.55,.02),(.95,1.3,.03),'8a2f3f')
         pessoa('voce',(1.05,-.3,0),rad(-90), stand=True, wide=1.25, pup=.7, brow=.15, look=(.3,.1), hands=[(-.25,-.2,1.05),(.25,-.2,1.05)])
-        camera((-2.5,1.3,2.7),(0,-.1,.9),22)
+        camera((2.6,-1.8,1.7),(.3,-.3,.95),44)
     elif sid=='s15':
         mundo('141c3d',1.0); luz('SPOT',(1.6,-.3,2.3),(0,-.3,.8),130,'9ab8ff',ang=36); luz('AREA',(1.5,-1,2),(0,0,.8),18,'ffd9a0',1.0)
         box(I(),(0,0,-.06),(8,8,.1),'1a1428')
@@ -667,18 +667,23 @@ def cena(sid, t, dur):
         pessoa('voce',(.85,-.3,0),rad(-90), stand=True, wide=1.35, pup=.55, brow=.3, hp=-.12, hands=[(-.28,-.2,1.1),(.28,-.2,1.1)])
         camera((2.6,-.9,1.6),(-.1,-.3,.95),48)
     elif sid=='s20':
-        mundo('141c3d',1.0); luz('SPOT',(2.0,-2.3,3.0),(.95,-1.25,.15),160,'ffd9a8',ang=50)
+        mundo('141c3d',1.0); luz('SPOT',(1.6,-.4,2.3),(0,-.3,.9),110,'ffd9a8',ang=38)
         box(I(),(0,0,-.06),(8,8,.1),'1a1428')
         cama((-.35,.5,0),0, abre=1)
-        escada_tapete((.95,-1.25,0),0)
-        deitado((.95,-1.25,0),rad(180))
-        camera((3.7,-3.3,2.9),(.95,-1.15,.25),30)
+        incl = ease(u*1.8)
+        pessoa('voce',(.55,-.28,0),rad(-90), stand=True, lean=rad(10+14*incl), hp=.35*incl, hy=.2*incl, wide=1.2, pup=.6, brow=.28,
+               hands=[(-.2,-.3,1.0),(.22,-.3,1.05)])
+        if u > .45:
+            b = ease((u-.45)*3)
+            box(I(),(.28,-.3,1.72),(.03,.66,.2),'ffffff',emit=.4)
+            texto_x('foi sem querer',(.25,-.3,1.72),.085*b+.01,'22202a')
+        camera((2.4,-1.3,1.5),(-.05,-.3,1.0),50)
     else:
         mundo('2c2440',.9); luz('AREA',(1,-1.2,2.4),(0,0,.8),40,'ffd9a8',1.2)
         box(I(),(0,0,-.06),(10,10,.1),'4a3628')
         box(I(),(0,2.3,2),(9,.1,4),'5a4a6a')
         escada_tapete((0,.1,0),0)
-        deitado((0,.15,0),rad(180))
+        deitado((0,.1,0),rad(0))
         if u > .78:
             texto('Educadamente.',(0,-1.15,1.85),.17,'ffd860')
         camera((0,-2.5+.7*ease(u),1.9),(0,.2,.7),46)
@@ -709,5 +714,5 @@ elif '--only' in argv:
 else:
     for n in range(SHARD, TL['quadros'], TOTAL):
         c = next(c for c in TL['cenas'] if c['q0'] <= n < c['q1'])
-        if '--replace-only' in argv and c['id'] not in {'s14','s20'}: continue
+        if '--replace-only' in argv and c['id'] not in {'s21'}: continue
         render(c, (n-c['q0'])/TL['fps'], os.path.abspath('build/frames/f%05d.jpg'%n))
