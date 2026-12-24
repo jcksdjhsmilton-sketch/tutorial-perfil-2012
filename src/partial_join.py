@@ -6,9 +6,9 @@ ROOT = Path('build')
 TL = json.load(open(ROOT / 'timeline.json'))
 FPS = TL['fps']
 NFRAMES = TL['quadros']
-REPLACE = {'s01', 's02', 's07', 's08', 's09', 's10', 's11', 's12'}
+REPLACE = {'s14', 's20'}
 BASE = ROOT / 'video_sem_legenda.mp4'
-assert BASE.exists(), 'Vídeo base v8 ausente'
+assert BASE.exists(), 'Vídeo base v9 ausente'
 
 # Carrega apenas as funções de legenda existentes, sem executar a montagem inteira.
 tree = ast.parse(Path('src/montar.py').read_text())
@@ -44,7 +44,7 @@ subprocess.run([
     '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', str(no_cc)
 ], check=True)
 
-# Sobrepor legendas sincronizadas apenas nos oito trechos novos.
+# Sobrepor legendas sincronizadas apenas nos dois trechos novos.
 for c in TL['cenas']:
     if c['id'] not in REPLACE:
         continue
