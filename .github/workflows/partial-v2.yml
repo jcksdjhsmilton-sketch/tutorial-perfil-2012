@@ -47,6 +47,6 @@ jobs:
           python src/partial_join.py
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          gh release create v10 video_sem_legenda.mp4 video_com_legenda.mp4 build/efeitos.wav build/timeline.json build/words.json \
-            --title 'VQQ Perfil 2012 — correção final dos takes 14 e 20' \
+          gh release create v11 video_sem_legenda.mp4 video_com_legenda.mp4 build/efeitos.wav build/timeline.json build/words.json \
+            --title 'VQQ Perfil 2012 — takes 14 e 20 corrigidos' \
             --notes 'Base da Release v9, substituindo exclusivamente os takes s14 (olhando ela dormir) e s20 (deitado no tapete). Áudio, legendas e todas as demais cenas preservados.'
